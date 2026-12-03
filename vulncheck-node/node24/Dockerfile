@@ -4,7 +4,7 @@ FROM golang:$GOLANG_VERSION
 
 ARG GOLANG_VERSION
 ARG DIS_VULNCHECK_VERSION="0.8.1"
-ARG NODEJS_VERSION="24.22.0"
+ARG NODEJS_VERSION="24.23.0"
 # COMMIT should be provided from outside the build file as a build-arg
 ARG COMMIT
 

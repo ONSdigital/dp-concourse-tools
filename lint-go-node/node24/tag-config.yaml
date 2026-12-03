@@ -10,7 +10,7 @@ components:
     version_tag: "major"
   - name: node
     arg: NODEJS_VERSION
-    version: "24.22.2"
+    version: "24.23.0"
     version_tag: "major"
 format: "{golang}-golangci-lint-{golangci-lint}-node-{node}"
 requiresIsLatest: true

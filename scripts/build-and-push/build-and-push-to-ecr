@@ -42,6 +42,7 @@ source "$SCRIPT_DIR/utils/common.sh"
 DRY_RUN=false
 AWS_ACCOUNT_ID=""
 AWS_PROFILE="dp-ci"
+IMAGE_PLATFORM="linux/amd64"
 REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 declare -a SELECTED_IMAGES=()
 declare -A IMAGE_PATHS=()
@@ -169,8 +170,8 @@ build_image() {
     local repo_name="dp-concourse-tools-${top_dir}"
     local image_uri="${ecr_url}/${repo_name}:${tag}"
     
-    if ! (cd "$image_dir" && docker build --build-arg COMMIT="$commit" -t "$image_uri" .); then
-        log_error "Failed to build $image"
+    if ! (cd "$image_dir" && docker build --platform="${IMAGE_PLATFORM}" --build-arg COMMIT="$commit" -t "$image_uri" .); then
+        log_error "Failed to build $image for $IMAGE_PLATFORM"
         return 1
     fi
     
