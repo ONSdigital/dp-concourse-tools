@@ -3,7 +3,7 @@ ARG GOLANG_VERSION="1.27.4-bookworm"
 FROM golang:$GOLANG_VERSION
 
 ARG GOLANG_VERSION
-ARG NODEJS_VERSION="24.22.2"
+ARG NODEJS_VERSION="24.23.0"
 ARG GOLANGCILINT_VERSION="2.15.0"
 
 # COMMIT should be set from outside the buildfile as a build-arg
